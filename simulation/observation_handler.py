@@ -10,8 +10,8 @@ from .receiver import Receiver
 from .loads import Load
 from utils.utils import set_up_switch_cycle_indices, assign_states, chebyshev_model, chebyshev_model_2d, read_s2p, interp_vals_to_new_freq
 from .radiometer_power import compute_radiometer_power
-from gcr.data_processing import create_nw_data_and_covariance_from_raw
-from gcr.transfer_matrix_construction import construct_transfer_matrix
+# from gcr.data_processing import create_nw_data_and_covariance_from_raw
+# from gcr.transfer_matrix_construction import construct_transfer_matrix
 
 class ObservationHandler:
     """Handler Class for simulating the simulated receiver observations.
