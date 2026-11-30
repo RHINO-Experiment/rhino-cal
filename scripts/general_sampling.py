@@ -97,50 +97,65 @@ def main():
     with open(args.basis_config) as f:
         basis_config = yaml.safe_load(f)
 
-    gains_basis = BasisConstructor(observation.times,
-                               observation.freqs,
-                               n_time_modes=basis_config['gainsBasis']['nTimeModes'],
-                               n_freq_modes=basis_config['gainsBasis']['nFreqModes'],
-                               basis_function=basis_config['gainsBasis']['basisFunction'],
-                               time_norm=1*(observation.times[-1] - observation.times[0]),
-                               frequency_norm=np.median(observation.freqs),
-                               zero_time=True)
+    gains_basis = BasisConstructor(
+        observation.times,
+        observation.freqs,
+        n_time_modes=basis_config['gainsBasis']['nTimeModes'],
+        n_freq_modes=basis_config['gainsBasis']['nFreqModes'],
+        basis_function=basis_config['gainsBasis']['basisFunction'],
+        time_norm=3*(observation.times[-1] - observation.times[0]),
+        frequency_norm=3*(observation.freqs[-1] - observation.freqs[0]),
+        norm_to_pm_one=basis_config['gainsBasis']['normToPmOne'],
+        zero_time=True
+        )
 
-    unc_basis = BasisConstructor(observation.times,
-                                observation.freqs,
-                               n_time_modes=basis_config['uncBasis']['nTimeModes'],
-                               n_freq_modes=basis_config['uncBasis']['nFreqModes'],
-                               basis_function=basis_config['uncBasis']['basisFunction'],
-                                time_norm=1*(observation.times[-1] - observation.times[0]),
-                                frequency_norm=np.median(observation.freqs),
-                                zero_time=True)
+    unc_basis = BasisConstructor(
+        observation.times,
+        observation.freqs,
+        n_time_modes=basis_config['uncBasis']['nTimeModes'],
+        n_freq_modes=basis_config['uncBasis']['nFreqModes'],
+        basis_function=basis_config['uncBasis']['basisFunction'],
+        time_norm=3*(observation.times[-1] - observation.times[0]),
+        frequency_norm=3*(observation.freqs[-1] - observation.freqs[0]),
+        norm_to_pm_one=basis_config['uncBasis']['normToPmOne'],
+        zero_time=True
+        )
 
-    cos_basis = BasisConstructor(observation.times,
-                                observation.freqs,
-                               n_time_modes=basis_config['cosBasis']['nTimeModes'],
-                               n_freq_modes=basis_config['cosBasis']['nFreqModes'],
-                               basis_function=basis_config['cosBasis']['basisFunction'],
-                                time_norm=1*(observation.times[-1] - observation.times[0]),
-                                frequency_norm=np.median(observation.freqs),
-                                zero_time=True)
+    cos_basis = BasisConstructor(
+        observation.times,
+        observation.freqs,
+        n_time_modes=basis_config['cosBasis']['nTimeModes'],
+        n_freq_modes=basis_config['cosBasis']['nFreqModes'],
+        basis_function=basis_config['cosBasis']['basisFunction'],
+        time_norm=3*(observation.times[-1] - observation.times[0]),
+        frequency_norm=3*(observation.freqs[-1] - observation.freqs[0]),
+        norm_to_pm_one=basis_config['cosBasis']['normToPmOne'],
+        zero_time=True
+        )
 
-    sin_basis = BasisConstructor(observation.times,
-                                observation.freqs,
-                               n_time_modes=basis_config['sinBasis']['nTimeModes'],
-                               n_freq_modes=basis_config['sinBasis']['nFreqModes'],
-                               basis_function=basis_config['sinBasis']['basisFunction'],
-                                time_norm=1*(observation.times[-1] - observation.times[0]),
-                                frequency_norm=np.median(observation.freqs),
-                                zero_time=True)
+    sin_basis = BasisConstructor(
+        observation.times,
+        observation.freqs,
+        n_time_modes=basis_config['sinBasis']['nTimeModes'],
+        n_freq_modes=basis_config['sinBasis']['nFreqModes'],
+        basis_function=basis_config['sinBasis']['basisFunction'],
+        time_norm=3*(observation.times[-1] - observation.times[0]),
+        frequency_norm=3*(observation.freqs[-1] - observation.freqs[0]),
+        norm_to_pm_one=basis_config['sinBasis']['normToPmOne'],
+        zero_time=True
+        )
 
-    rx_basis = BasisConstructor(observation.times,
-                                observation.freqs,
-                               n_time_modes=basis_config['rxBasis']['nTimeModes'],
-                               n_freq_modes=basis_config['rxBasis']['nFreqModes'],
-                               basis_function=basis_config['rxBasis']['basisFunction'],
-                                time_norm=1*(observation.times[-1] - observation.times[0]),
-                                frequency_norm=np.median(observation.freqs),
-                                zero_time=True)
+    rx_basis = BasisConstructor(
+        observation.times,
+        observation.freqs,
+        n_time_modes=basis_config['rxBasis']['nTimeModes'],
+        n_freq_modes=basis_config['rxBasis']['nFreqModes'],
+        basis_function=basis_config['rxBasis']['basisFunction'],
+        time_norm=3*(observation.times[-1] - observation.times[0]),
+        frequency_norm=3*(observation.freqs[-1] - observation.freqs[0]),
+        norm_to_pm_one=basis_config['rxBasis']['normToPmOne'],
+        zero_time=True
+        )
 
 
     # Set up thermal bases
@@ -148,51 +163,80 @@ def main():
     # cal_n_time_modes = 6
 
 
-    ambient_basis = BasisConstructor(observation.times,
-                                observation.freqs,
-                               n_time_modes=basis_config['ambientBasis']['nTimeModes'],
-                                n_freq_modes=1,
-                               basis_function=basis_config['ambientBasis']['basisFunction'],
-                                time_norm=1*(observation.times[-1] - observation.times[0]),
-                                frequency_norm=np.median(observation.freqs),
-                                zero_time=True)
+    ambient_basis = BasisConstructor(
+        observation.times,
+        observation.freqs,
+        n_time_modes=basis_config['ambientBasis']['nTimeModes'],
+        n_freq_modes=1,
+        basis_function=basis_config['ambientBasis']['basisFunction'],
+        time_norm=3*(observation.times[-1] - observation.times[0]),
+        frequency_norm=3*(observation.freqs[-1] - observation.freqs[0]),
+        norm_to_pm_one=basis_config['ambientBasis']['normToPmOne'],
+        zero_time=True
+        )
 
-    ambient_basis_y = BasisConstructor(observation.times,
-                                0,
-                                n_time_modes=basis_config['ambientBasis']['nTimeModes'],
-                                n_freq_modes=1,
-                                basis_function=basis_config['ambientBasis']['basisFunction'],
-                                time_norm=1*(observation.times[-1] - observation.times[0]),
-                                frequency_norm=np.median(observation.freqs),
-                                zero_time=True)
+    ambient_basis_y = BasisConstructor(
+        observation.times,
+        0,
+        n_time_modes=basis_config['ambientBasis']['nTimeModes'],
+        n_freq_modes=1,
+        basis_function=basis_config['ambientBasis']['basisFunction'],
+        time_norm=3*(observation.times[-1] - observation.times[0]),
+        frequency_norm=3*(observation.freqs[-1] - observation.freqs[0]),
+        norm_to_pm_one=basis_config['ambientBasis']['normToPmOne'],
+        zero_time=True
+        )
 
-    heated_basis = BasisConstructor(observation.times,
-                                observation.freqs,
-                                n_time_modes=basis_config['heatedBasis']['nTimeModes'],
-                                n_freq_modes=1,
-                                basis_function=basis_config['heatedBasis']['basisFunction'],
-                                time_norm=1*(observation.times[-1] - observation.times[0]),
-                                frequency_norm=np.median(observation.freqs),
-                                zero_time=True)
+    heated_basis = BasisConstructor(
+        observation.times,
+        observation.freqs,
+        n_time_modes=basis_config['heatedBasis']['nTimeModes'],
+        n_freq_modes=1,
+        basis_function=basis_config['heatedBasis']['basisFunction'],
+        time_norm=3*(observation.times[-1] - observation.times[0]),
+        frequency_norm=3*(observation.freqs[-1] - observation.freqs[0]),
+        norm_to_pm_one=basis_config['heatedBasis']['normToPmOne'],
+        zero_time=True
+        )
 
-    heated_basis_y = BasisConstructor(observation.times,
-                                0,
-                                n_time_modes=basis_config['heatedBasis']['nTimeModes'],
-                                n_freq_modes=1,
-                                basis_function=basis_config['heatedBasis']['basisFunction'],
-                                time_norm=1*(observation.times[-1] - observation.times[0]),
-                                frequency_norm=np.median(observation.freqs),
-                                zero_time=True)
+    heated_basis_y = BasisConstructor(
+        observation.times,
+        0,
+        n_time_modes=basis_config['heatedBasis']['nTimeModes'],
+        n_freq_modes=1,
+        basis_function=basis_config['heatedBasis']['basisFunction'],
+        time_norm=3*(observation.times[-1] - observation.times[0]),
+        frequency_norm=3*(observation.freqs[-1] - observation.freqs[0]),
+        norm_to_pm_one=basis_config['heatedBasis']['normToPmOne'],
+        zero_time=True
+        )
     ####
 
-    antenna_basis = BasisConstructor(observation.times,
-                                observation.freqs,
-                               n_time_modes=basis_config['antennaBasis']['nTimeModes'],
-                               n_freq_modes=basis_config['antennaBasis']['nFreqModes'],
-                               basis_function=basis_config['antennaBasis']['basisFunction'],
-                                time_norm=1*(observation.times[-1] - observation.times[0]),
-                                frequency_norm=np.median(observation.freqs),
-                                zero_time=True)
+    antenna_basis = BasisConstructor(
+        observation.times,
+        observation.freqs,
+        n_time_modes=basis_config['antennaBasis']['nTimeModes'],
+        n_freq_modes=basis_config['antennaBasis']['nFreqModes'],
+        basis_function=basis_config['antennaBasis']['basisFunction'],
+        time_norm=3*(observation.times[-1] - observation.times[0]),
+        frequency_norm=3*(observation.freqs[-1] - observation.freqs[0]),
+        norm_to_pm_one=basis_config['antennaBasis']['normToPmOne'],
+        zero_time=True
+        )
+
+    ## optional noise diode
+    if basis_config['noisediodeBasis']['active']:
+        noisediode_basis = BasisConstructor(
+            observation.times,
+            observation.freqs,
+            n_time_modes=basis_config['noisediodeBasis']['nTimeModes'],
+            n_freq_modes=basis_config['noisediodeBasis']['nFreqModes'],
+            basis_function=basis_config['noisediodeBasis']['basisFunction'],
+            time_norm=3*(observation.times[-1] - observation.times[0]),
+            frequency_norm=3*(observation.freqs[-1] - observation.freqs[0]),
+            norm_to_pm_one=basis_config['noisediodeBasis']['normToPmOne'],
+            zero_time=True
+        )
 
     from sampler.operator_setup import generate_smooth_source_matrix, generate_noise_wave_transfer_matrix
     # Noise Wave Operator
@@ -215,15 +259,30 @@ def main():
 
     del antenna_basis
 
+
+    # create noise diode X matrix if not exists
+    if basis_config['noisediodeBasis']['active']:
+        X_noise_diode = generate_smooth_source_matrix(observation,
+                                          reflections,
+                                          source_basis=noisediode_basis,
+                                          source_label=basis_config['noisediodeBasis']['sources'])
+        del noisediode_basis
+
     from sampler.operator_setup import concat_and_index_operators
 
-
-    X_ant_noisewave, _ = concat_and_index_operators([X_antenna,
-                                                                            #X_noise_diode,
-                                                                            X_noise_wave],
-                                                                            label_list=['antenna',
-                                                                                        #'noise_diode',
-                                                                                        'noise_wave'])
+    if basis_config['noisediodeBasis']['active']:
+        X_ant_noisewave, _ = concat_and_index_operators([X_antenna,
+                                                         X_noise_diode,
+                                                         X_noise_wave],
+                                                         label_list=['antenna',
+                                                                     'noise_diode',
+                                                                     'noise_wave'])
+        del X_noise_diode
+    else:
+        X_ant_noisewave, _ = concat_and_index_operators([X_antenna,
+                                                         X_noise_wave],
+                                                         label_list=['antenna',
+                                                                     'noise_wave'])
 
     del X_antenna, X_noise_wave
 
@@ -276,7 +335,7 @@ def main():
         observation,
         source_temp_dict={'heated':basis_config['heatedBasis']['sources'],
                           'ambient':basis_config['ambientBasis']['sources']},
-        temp_std=0.01)
+        temp_std=basis_config['thermoSTD'])
 
 
     ### Attempt a Weiner solution fit

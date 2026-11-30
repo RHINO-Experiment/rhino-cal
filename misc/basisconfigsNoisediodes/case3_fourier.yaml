@@ -1,0 +1,73 @@
+# Case 3 yaml
+gainsBasis:
+  nTimeModes: 10
+  nFreqModes: 10
+  basisFunction: fourier
+  normToPmOne: false
+
+uncBasis:
+  nTimeModes: 6
+  nFreqModes: 6
+  basisFunction: fourier
+  normToPmOne: false
+
+cosBasis:
+  nTimeModes: 6
+  nFreqModes: 6
+  basisFunction: fourier
+  normToPmOne: false
+
+sinBasis:
+  nTimeModes: 6
+  nFreqModes: 6
+  basisFunction: fourier
+  normToPmOne: false
+
+rxBasis:
+  nTimeModes: 6
+  nFreqModes: 6
+  basisFunction: fourier
+  normToPmOne: false
+
+
+# Calibrators
+
+thermoSTD: 0.01
+
+
+
+# Calibrators
+
+thermoSTD: 0.01
+
+ambientBasis:
+  nTimeModes: 6
+  basisFunction: polynomial
+  sources:
+  - internal_load
+  - long_open
+  - long_short
+  - short
+  - open
+
+heatedBasis:
+  nTimeModes: 6
+  basisFunction: polynomial
+  sources:
+  - heated_load
+
+antennaBasis:
+  nTimeModes: 1
+  nFreqModes: 1
+  basisFunction: polynomial
+  sources:
+  - antenna
+
+noisediodeBasis:
+  active: true
+  nTimeModes: 5
+  nFreqModes: 5
+  basisFunction: fourier
+  normToPmOne: false
+  sources:
+  - 'noise_diode'
