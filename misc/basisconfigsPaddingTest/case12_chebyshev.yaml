@@ -2,7 +2,7 @@
 
 gainsBasis:
   nTimeModes: 1
-  nFreqModes: 7
+  nFreqModes: 10
   basisFunction: chebyshev
   normToPmOne: true
   padding: 50

@@ -1,7 +1,7 @@
 # Case 3 yaml
 gainsBasis:
-  nTimeModes: 7
-  nFreqModes: 7
+  nTimeModes: 10
+  nFreqModes: 10
   basisFunction: legendre
   normToPmOne: true
   padding: 50
