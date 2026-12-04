@@ -204,6 +204,7 @@ class BasisConstructor:
                  zero_time: bool = False,
                  pickle_path: str | None = None,
                  norm_to_pm_one: bool = True,
+                 padding: float|int = 0.,
                  ):
 
         if isinstance(basis_function, str):
@@ -235,18 +236,27 @@ class BasisConstructor:
                 if frequency_norm is not None:
                     self.x = self.x / frequency_norm
             else:
-                self.x = self.norm_across_ones(self.x)
-                self.y = self.norm_across_ones(self.y)
+                self.x = self.norm_across_ones(self.x, padding_perc=padding)
+                self.y = self.norm_across_ones(self.y, padding_perc=padding)
             
             self.basis_matrix = basis_function(self.x, self.y,
                                             self.n_x_modes, self.n_y_modes)
 
     def norm_across_ones(self,
-                         array: np.ndarray):
+                         array: np.ndarray,
+                         padding_perc=0):
         array_min = np.min(array)
         array_max = np.max(array)
 
-        return 2.0 * (array - array_min) / (array_max - array_min) - 1.0
+        delta_a = array_max - array_min
+
+        array_min -= (padding_perc / 100) * delta_a
+        array_max += (padding_perc / 100) * delta_a
+
+        array_center = (array_min + array_max) / 2
+        delta_a = (array_max - array_min) / 2
+
+        return (array - array_center) / delta_a
 
 
     def pickle(self, path: str):
