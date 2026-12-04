@@ -28,8 +28,8 @@ sinBasis:
   padding: 50
 
 rxBasis:
-  nTimeModes: 5
-  nFreqModes: 5
+  nTimeModes: 4
+  nFreqModes: 4
   basisFunction: polynomial
   normToPmOne: true
   padding: 50

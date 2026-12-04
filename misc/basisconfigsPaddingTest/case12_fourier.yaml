@@ -30,7 +30,7 @@ sinBasis:
 
 rxBasis:
   nTimeModes: 1
-  nFreqModes: 6
+  nFreqModes: 4
   basisFunction: fourier
   padding: 50
   normToPmOne: true
