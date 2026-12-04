@@ -63,6 +63,7 @@ noisediodeBasis:
   nFreqModes: 5
   basisFunction: polynomial
   normToPmOne: true
+  padding: 50
   sources:
   - 'noise_diode'
 

@@ -60,6 +60,8 @@ antennaBasis:
   nTimeModes: 1
   nFreqModes: 1
   basisFunction: polynomial
+  normToPmOne: true
+  padding: 50
   sources:
   - antenna
 
