@@ -4,30 +4,35 @@ gainsBasis:
   nFreqModes: 10
   basisFunction: fourier
   normToPmOne: false
+  padding: 0
 
 uncBasis:
   nTimeModes: 6
   nFreqModes: 6
   basisFunction: fourier
   normToPmOne: false
+  padding: 0
 
 cosBasis:
   nTimeModes: 6
   nFreqModes: 6
   basisFunction: fourier
   normToPmOne: false
+  padding: 0
 
 sinBasis:
   nTimeModes: 6
   nFreqModes: 6
   basisFunction: fourier
   normToPmOne: false
+  padding: 0
 
 rxBasis:
   nTimeModes: 6
   nFreqModes: 6
   basisFunction: fourier
   normToPmOne: false
+  padding: 0
 
 
 # Calibrators
@@ -63,6 +68,7 @@ antennaBasis:
   nFreqModes: 1
   basisFunction: polynomial
   normToPmOne: true
+  padding: 0
   sources:
   - antenna
 
@@ -72,5 +78,6 @@ noisediodeBasis:
   nFreqModes: 5
   basisFunction: fourier
   normToPmOne: false
+  padding: 0
   sources:
   - 'noise_diode'

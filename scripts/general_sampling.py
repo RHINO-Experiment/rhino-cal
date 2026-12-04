@@ -106,6 +106,7 @@ def main():
         time_norm=3*(observation.times[-1] - observation.times[0]),
         frequency_norm=3*(observation.freqs[-1] - observation.freqs[0]),
         norm_to_pm_one=basis_config['gainsBasis']['normToPmOne'],
+        padding=basis_config['gainsBasis']['padding'],
         zero_time=True
         )
 
@@ -118,6 +119,7 @@ def main():
         time_norm=3*(observation.times[-1] - observation.times[0]),
         frequency_norm=3*(observation.freqs[-1] - observation.freqs[0]),
         norm_to_pm_one=basis_config['uncBasis']['normToPmOne'],
+        padding=basis_config['uncBasis']['padding'],
         zero_time=True
         )
 
@@ -130,6 +132,7 @@ def main():
         time_norm=3*(observation.times[-1] - observation.times[0]),
         frequency_norm=3*(observation.freqs[-1] - observation.freqs[0]),
         norm_to_pm_one=basis_config['cosBasis']['normToPmOne'],
+        padding=basis_config['cosBasis']['padding'],
         zero_time=True
         )
 
@@ -142,6 +145,7 @@ def main():
         time_norm=3*(observation.times[-1] - observation.times[0]),
         frequency_norm=3*(observation.freqs[-1] - observation.freqs[0]),
         norm_to_pm_one=basis_config['sinBasis']['normToPmOne'],
+        padding=basis_config['sinBasis']['padding'],
         zero_time=True
         )
 
@@ -154,6 +158,7 @@ def main():
         time_norm=3*(observation.times[-1] - observation.times[0]),
         frequency_norm=3*(observation.freqs[-1] - observation.freqs[0]),
         norm_to_pm_one=basis_config['rxBasis']['normToPmOne'],
+        padding=basis_config['rxBasis']['padding'],
         zero_time=True
         )
 
@@ -221,6 +226,7 @@ def main():
         time_norm=3*(observation.times[-1] - observation.times[0]),
         frequency_norm=3*(observation.freqs[-1] - observation.freqs[0]),
         norm_to_pm_one=basis_config['antennaBasis']['normToPmOne'],
+        padding=basis_config['antennaBasis']['padding'],
         zero_time=True
         )
 
@@ -235,6 +241,7 @@ def main():
             time_norm=3*(observation.times[-1] - observation.times[0]),
             frequency_norm=3*(observation.freqs[-1] - observation.freqs[0]),
             norm_to_pm_one=basis_config['noisediodeBasis']['normToPmOne'],
+            padding=basis_config['noisediodeBasis']['padding'],
             zero_time=True
         )
 

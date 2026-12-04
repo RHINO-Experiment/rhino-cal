@@ -1,0 +1,13 @@
+data_dir,basis_config,niter,chainsave
+../simulated_data/noise_diode/case_1,../misc/basisconfigsPaddingTest/case12_poly.yaml,10000,../chains/noise_diode_pad/case1/case1poly.npz
+../simulated_data/noise_diode/case_1,../misc/basisconfigsPaddingTest/case12_legendre.yaml,10000,../chains/noise_diode_pad/case1/case1legendre.npz
+../simulated_data/noise_diode/case_1,../misc/basisconfigsPaddingTest/case12_fourier.yaml,10000,../chains/noise_diode_pad/case1/case1fourier.npz
+../simulated_data/noise_diode/case_1,../misc/basisconfigsPaddingTest/case12_chebyshev.yaml,10000,../chains/noise_diode_pad/case1/case1chebyshev.npz
+../simulated_data/noise_diode/case_2,../misc/basisconfigsPaddingTest/case12_poly.yaml,10000,../chains/noise_diode_pad/case2/case2poly.npz
+../simulated_data/noise_diode/case_2,../misc/basisconfigsPaddingTest/case12_legendre.yaml,10000,../chains/noise_diode_pad/case2/case2legendre.npz
+../simulated_data/noise_diode/case_2,../misc/basisconfigsPaddingTest/case12_fourier.yaml,10000,../chains/noise_diode_pad/case2/case2fourier.npz
+../simulated_data/noise_diode/case_2,../misc/basisconfigsPaddingTest/case12_chebyshev.yaml,10000,../chains/noise_diode_pad/case2/case2chebyshev.npz
+../simulated_data/noise_diode/case_3,../misc/basisconfigsPaddingTest/case3_poly.yaml,10000,../chains/noise_diode_pad/case3/case3poly.npz
+../simulated_data/noise_diode/case_3,../misc/basisconfigsPaddingTest/case3_legendre.yaml,10000,../chains/noise_diode_pad/case3/case3legendre.npz
+../simulated_data/noise_diode/case_3,../misc/basisconfigsPaddingTest/case3_fourier.yaml,10000,../chains/noise_diode_pad/case3/case3fourier.npz
+../simulated_data/noise_diode/case_3,../misc/basisconfigsPaddingTest/case3_chebyshev.yaml,10000,../chains/noise_diode_pad/case3/case3chebyshev.npz
