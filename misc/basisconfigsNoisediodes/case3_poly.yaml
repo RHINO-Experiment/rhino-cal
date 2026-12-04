@@ -1,31 +1,31 @@
 # Case 3 yaml
 gainsBasis:
-  nTimeModes: 7
-  nFreqModes: 7
+  nTimeModes: 10
+  nFreqModes: 10
   basisFunction: polynomial
   normToPmOne: true
 
 uncBasis:
-  nTimeModes: 5
-  nFreqModes: 5
+  nTimeModes: 8
+  nFreqModes: 8
   basisFunction: polynomial
   normToPmOne: true
 
 cosBasis:
-  nTimeModes: 5
-  nFreqModes: 5
+  nTimeModes: 8
+  nFreqModes: 8
   basisFunction: polynomial
   normToPmOne: true
 
 sinBasis:
-  nTimeModes: 5
-  nFreqModes: 5
+  nTimeModes: 8
+  nFreqModes: 8
   basisFunction: polynomial
   normToPmOne: true
 
 rxBasis:
-  nTimeModes: 5
-  nFreqModes: 5
+  nTimeModes: 8
+  nFreqModes: 8
   basisFunction: polynomial
   normToPmOne: true
 
@@ -62,7 +62,7 @@ antennaBasis:
 
 noisediodeBasis:
   active: true
-  nTimeModes: 1
+  nTimeModes: 5
   nFreqModes: 5
   basisFunction: polynomial
   normToPmOne: true
