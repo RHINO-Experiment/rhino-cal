@@ -1,7 +1,7 @@
 # Case 3 yaml
 gainsBasis:
-  nTimeModes: 10
-  nFreqModes: 10
+  nTimeModes: 7
+  nFreqModes: 7
   basisFunction: fourier
   normToPmOne: true
   padding: 50
@@ -28,8 +28,8 @@ sinBasis:
   padding: 50
 
 rxBasis:
-  nTimeModes: 4
-  nFreqModes: 4
+  nTimeModes: 3
+  nFreqModes: 3
   basisFunction: fourier
   normToPmOne: true
   padding: 50

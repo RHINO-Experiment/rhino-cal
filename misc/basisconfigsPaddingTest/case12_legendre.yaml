@@ -2,7 +2,7 @@
 
 gainsBasis:
   nTimeModes: 1
-  nFreqModes: 10
+  nFreqModes: 7
   basisFunction: legendre
   normToPmOne: true
   padding: 50
@@ -30,7 +30,7 @@ sinBasis:
 
 rxBasis:
   nTimeModes: 1
-  nFreqModes: 4
+  nFreqModes: 3
   basisFunction: legendre
   normToPmOne: true
   padding: 50

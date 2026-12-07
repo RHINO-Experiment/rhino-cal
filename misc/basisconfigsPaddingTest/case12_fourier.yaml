@@ -2,7 +2,7 @@
 
 gainsBasis:
   nTimeModes: 1
-  nFreqModes: 10
+  nFreqModes: 7
   basisFunction: fourier
   padding: 50
   normToPmOne: true
@@ -30,7 +30,7 @@ sinBasis:
 
 rxBasis:
   nTimeModes: 1
-  nFreqModes: 4
+  nFreqModes: 3
   basisFunction: fourier
   padding: 50
   normToPmOne: true
