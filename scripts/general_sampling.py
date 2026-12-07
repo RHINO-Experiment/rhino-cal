@@ -369,11 +369,11 @@ def main():
     # get an initial guess of the gains params
 
     def init_gain_guess(observation_obj: ObservationReader,
-                        reflections_obj: ReflectionReader,
-                        gains_basis: BasisConstructor,
-                        noise_source_label: str = "heated_load",
-                        load_label: str = 'internal_load',
-                        noise_source_temp: int | None = None):
+                    reflections_obj: ReflectionReader,
+                    gains_basis: BasisConstructor,
+                    noise_source_label: str = "heated_load",
+                    load_label: str = 'internal_load',
+                    noise_source_temp: int | None = None):
 
         noise_source_mask = (observation_obj.states_array == noise_source_label)
         load_mask = (observation_obj.states_array == load_label)
@@ -387,7 +387,10 @@ def main():
 
         gamma_rec = reflections_obj.s11_dict['receiver']
 
-        mean_gain = (p_ns - p_l) / ((t_ns - t_l) * (1 - np.power(np.abs(gamma_rec), 2)))
+        c_h = reflections_obj.cs_dict[noise_source_label]
+        c_l = reflections_obj.cs_dict[load_label]
+
+        mean_gain = (p_ns - p_l) / (((t_ns*c_h) - (t_l*c_l)))
 
         fitting_gain = np.zeros_like(observation.data_waterfall)
         fitting_gain[:,:] = mean_gain
