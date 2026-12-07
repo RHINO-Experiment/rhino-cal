@@ -48,6 +48,7 @@ thermoSTD: 0.01
 ambientBasis:
   nTimeModes: 6
   basisFunction: polynomial
+  normToPmOne: true
   sources:
   - internal_load
   - long_open
@@ -58,6 +59,7 @@ ambientBasis:
 heatedBasis:
   nTimeModes: 6
   basisFunction: polynomial
+  normToPmOne: true
   sources:
   - heated_load
 
