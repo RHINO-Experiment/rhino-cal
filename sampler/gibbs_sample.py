@@ -615,7 +615,7 @@ def GibbsSampleParams(data: np.ndarray,
                     maxiter=int(1e8),
                     verbose: bool = False,
                     chi_square_interval: int | None = 25,
-                    QR=False
+                    QR=True
                     ):
     n_steps = 3
 

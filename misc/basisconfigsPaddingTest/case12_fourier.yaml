@@ -4,35 +4,35 @@ gainsBasis:
   nTimeModes: 1
   nFreqModes: 7
   basisFunction: fourier
-  padding: 50
+  padding: 25
   normToPmOne: true
 
 uncBasis:
   nTimeModes: 1
   nFreqModes: 6
   basisFunction: fourier
-  padding: 50
+  padding: 25
   normToPmOne: true
 
 cosBasis:
   nTimeModes: 1
   nFreqModes: 6
   basisFunction: fourier
-  padding: 50
+  padding: 25
   normToPmOne: true
 
 sinBasis:
   nTimeModes: 1
   nFreqModes: 6
   basisFunction: fourier
-  padding: 50
+  padding: 25
   normToPmOne: true
 
 rxBasis:
   nTimeModes: 1
-  nFreqModes: 3
+  nFreqModes: 2
   basisFunction: fourier
-  padding: 50
+  padding: 25
   normToPmOne: true
 
 
@@ -71,9 +71,9 @@ noisediodeBasis:
   active: true
   nTimeModes: 1
   nFreqModes: 5
-  basisFunction: polynomial
+  basisFunction: fourier
   normToPmOne: true
-  padding: 50
+  padding: 25
   sources:
   - 'noise_diode'
 

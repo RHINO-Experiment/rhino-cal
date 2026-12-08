@@ -30,7 +30,7 @@ sinBasis:
 
 rxBasis:
   nTimeModes: 1
-  nFreqModes: 3
+  nFreqModes: 2
   basisFunction: legendre
   normToPmOne: true
   padding: 50
@@ -71,7 +71,7 @@ noisediodeBasis:
   active: true
   nTimeModes: 1
   nFreqModes: 5
-  basisFunction: polynomial
+  basisFunction: legendre
   normToPmOne: true
   padding: 50
   sources:

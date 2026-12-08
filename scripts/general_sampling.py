@@ -96,7 +96,7 @@ def main():
     # Read from .yaml
     with open(args.basis_config) as f:
         basis_config = yaml.safe_load(f)
-
+    
     gains_basis = BasisConstructor(
         observation.times,
         observation.freqs,
