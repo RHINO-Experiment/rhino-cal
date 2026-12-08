@@ -1,38 +1,38 @@
 # Case 3 yaml
 gainsBasis:
-  nTimeModes: 10
-  nFreqModes: 10
+  nTimeModes: 7
+  nFreqModes: 7
   basisFunction: fourier
-  normToPmOne: false
-  padding: 0
+  normToPmOne: true
+  padding: 25
 
 uncBasis:
   nTimeModes: 6
   nFreqModes: 6
   basisFunction: fourier
-  normToPmOne: false
-  padding: 0
+  normToPmOne: true
+  padding: 25
 
 cosBasis:
   nTimeModes: 6
   nFreqModes: 6
   basisFunction: fourier
-  normToPmOne: false
-  padding: 0
+  normToPmOne: true
+  padding: 25
 
 sinBasis:
   nTimeModes: 6
   nFreqModes: 6
   basisFunction: fourier
-  normToPmOne: false
-  padding: 0
+  normToPmOne: true
+  padding: 25
 
 rxBasis:
-  nTimeModes: 6
-  nFreqModes: 6
+  nTimeModes: 3
+  nFreqModes: 3
   basisFunction: fourier
-  normToPmOne: false
-  padding: 0
+  normToPmOne: true
+  padding: 25
 
 
 # Calibrators
@@ -48,6 +48,7 @@ thermoSTD: 0.01
 ambientBasis:
   nTimeModes: 6
   basisFunction: polynomial
+  normToPmOne: true
   sources:
   - internal_load
   - long_open
@@ -58,6 +59,7 @@ ambientBasis:
 heatedBasis:
   nTimeModes: 6
   basisFunction: polynomial
+  normToPmOne: true
   sources:
   - heated_load
 
@@ -65,16 +67,17 @@ antennaBasis:
   nTimeModes: 1
   nFreqModes: 1
   basisFunction: polynomial
-  padding: 0
+  normToPmOne: true
+  padding: 50
   sources:
   - antenna
 
 noisediodeBasis:
-  active: false
-  nTimeModes: 1
+  active: False
+  nTimeModes: 4
   nFreqModes: 5
-  basisFunction: polynomial
-  padding: 0
+  basisFunction: fourier
   normToPmOne: true
+  padding: 25
   sources:
   - 'noise_diode'

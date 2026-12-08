@@ -2,38 +2,38 @@
 
 gainsBasis:
   nTimeModes: 1
-  nFreqModes: 10
+  nFreqModes: 7
   basisFunction: fourier
-  normToPmOne: false
-  padding: 0
+  padding: 25
+  normToPmOne: true
 
 uncBasis:
   nTimeModes: 1
   nFreqModes: 6
   basisFunction: fourier
-  normToPmOne: false
-  padding: 0
+  padding: 25
+  normToPmOne: true
 
 cosBasis:
   nTimeModes: 1
   nFreqModes: 6
   basisFunction: fourier
-  normToPmOne: false
-  padding: 0
+  padding: 25
+  normToPmOne: true
 
 sinBasis:
   nTimeModes: 1
   nFreqModes: 6
   basisFunction: fourier
-  normToPmOne: false
-  padding: 0
+  padding: 25
+  normToPmOne: true
 
 rxBasis:
   nTimeModes: 1
-  nFreqModes: 6
+  nFreqModes: 2
   basisFunction: fourier
-  normToPmOne: false
-  padding: 0
+  padding: 25
+  normToPmOne: true
 
 
 # Calibrators
@@ -43,6 +43,7 @@ thermoSTD: 0.01
 ambientBasis:
   nTimeModes: 6
   basisFunction: polynomial
+  normToPmOne: true
   sources:
   - internal_load
   - long_open
@@ -53,6 +54,7 @@ ambientBasis:
 heatedBasis:
   nTimeModes: 6
   basisFunction: polynomial
+  normToPmOne: true
   sources:
   - heated_load
 
@@ -60,17 +62,18 @@ antennaBasis:
   nTimeModes: 1
   nFreqModes: 1
   basisFunction: polynomial
-  padding: 0
+  normToPmOne: true
+  padding: 50
   sources:
   - antenna
 
 noisediodeBasis:
-  active: false
+  active: False
   nTimeModes: 1
   nFreqModes: 5
-  basisFunction: polynomial
-  padding: 0
+  basisFunction: fourier
   normToPmOne: true
+  padding: 25
   sources:
   - 'noise_diode'
 
