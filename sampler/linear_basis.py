@@ -207,6 +207,8 @@ class BasisConstructor:
                  padding: float|int = 0.,
                  ):
 
+        print(f"BasisConstructor: {basis_function} with {n_time_modes} time modes and {n_freq_modes} frequency modes.")
+
         if isinstance(basis_function, str):
             assert basis_function in BASIS_DICT, f"Basis function '{basis_function}' not recognized. Available options: {list(BASIS_DICT.keys())}"
             basis_function = BASIS_DICT[basis_function]

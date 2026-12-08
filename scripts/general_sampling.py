@@ -96,7 +96,9 @@ def main():
     # Read from .yaml
     with open(args.basis_config) as f:
         basis_config = yaml.safe_load(f)
-    
+
+    print('Gains Basis Config:')
+
     gains_basis = BasisConstructor(
         observation.times,
         observation.freqs,
@@ -109,6 +111,8 @@ def main():
         padding=basis_config['gainsBasis']['padding'],
         zero_time=True
         )
+
+    print('Unc Basis Config:')
 
     unc_basis = BasisConstructor(
         observation.times,
@@ -123,6 +127,8 @@ def main():
         zero_time=True
         )
 
+    print('Cos Basis Config:')
+
     cos_basis = BasisConstructor(
         observation.times,
         observation.freqs,
@@ -136,6 +142,8 @@ def main():
         zero_time=True
         )
 
+    print('Sin Basis Config:')
+
     sin_basis = BasisConstructor(
         observation.times,
         observation.freqs,
@@ -148,6 +156,8 @@ def main():
         padding=basis_config['sinBasis']['padding'],
         zero_time=True
         )
+
+    print('Rx Basis Config:')
 
     rx_basis = BasisConstructor(
         observation.times,
@@ -167,6 +177,7 @@ def main():
     # cal temperature set up: give the same time orders
     # cal_n_time_modes = 6
 
+    print('Ambient Basis Config:')
 
     ambient_basis = BasisConstructor(
         observation.times,
@@ -191,6 +202,8 @@ def main():
         norm_to_pm_one=basis_config['ambientBasis']['normToPmOne'],
         zero_time=True
         )
+
+    print('Heated Basis Config:')
 
     heated_basis = BasisConstructor(
         observation.times,
@@ -217,6 +230,7 @@ def main():
         )
     ####
 
+    print('Antenna Basis Config:')
     antenna_basis = BasisConstructor(
         observation.times,
         observation.freqs,
@@ -232,6 +246,7 @@ def main():
 
     ## optional noise diode
     if basis_config['noisediodeBasis']['active']:
+        print('Noise Diode Basis Config:')
         noisediode_basis = BasisConstructor(
             observation.times,
             observation.freqs,
