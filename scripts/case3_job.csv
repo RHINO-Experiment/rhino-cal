@@ -1,0 +1,4 @@
+data_dir,basis_config,niter,chainsave
+../simulated_data/case_3,../misc/basisconfigs/case3_poly.yaml,10000,../chains/case3/case3poly.npz
+../simulated_data/case_3,../misc/basisconfigs/case3_legendre.yaml,10000,../chains/case3/case3legendre.npz
+../simulated_data/case_3,../misc/basisconfigs/case3_chebyshev.yaml,10000,../chains/case3/case3chebyshev.npz

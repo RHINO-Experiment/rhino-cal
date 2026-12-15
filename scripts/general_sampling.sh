@@ -2,6 +2,8 @@
 
 # Replace these placeholders with the directories where samples should be saved.
 
+
+
 python general_sampling.py \
     -dd ../simulated_data \
     -bc example_config.yaml \

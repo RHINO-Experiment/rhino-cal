@@ -467,7 +467,7 @@ def gain_gcr(data,
     gain_lhs = construct_gcr_lhs(U_gain,
                                      inv_data_cov=d_gain_inv_cov,
                                      inv_prior_cov=inv_prior_gain_cov,)
-    np.random.seed(seed)
+    # np.random.seed(seed)
     omega_data = np.random.normal(size=d_gain.shape)
 
     if prior_gain is not None:
@@ -563,7 +563,7 @@ def t_sys_cont_gcr(data,
                                  inv_data_cov=inv_cont_cov,
                                  inv_prior_cov=inv_prior_cont_cov,
                                  prior_linear_operator=Y_cont)
-    np.random.seed(seed)
+    # np.random.seed(seed)
     omega_data = np.random.normal(size=d_cont.shape)
     if prior_cont is not None:
         omega_prior = np.random.normal(size=prior_cont.shape)
