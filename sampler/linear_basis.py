@@ -7,7 +7,7 @@ import numpy as np
 import pickle
 from numpy.polynomial.legendre import legvander
 from numpy.polynomial.chebyshev import chebvander
-
+from scipy.interpolate import BSpline
 
 def construct_legendre_basis(x: np.ndarray,
                              y: np.ndarray,
@@ -183,10 +183,124 @@ def construct_fourier_basis(
     return np.asarray(basis, dtype=np.float64)
 
 
+def construct_spline_basis(
+    x: np.ndarray,
+    y: np.ndarray,
+    n_x_coeffs: int,
+    n_y_coeffs: int,
+    degree: int = 3,
+) -> np.ndarray:
+    """
+    Construct a 2D tensor-product B-spline basis.
+
+    f(x,y) = sum_ij c_ij B_i(x) B_j(y)
+
+    Parameters
+    ----------
+    x, y : ndarray
+        1D coordinate arrays.
+
+    n_x_coeffs, n_y_coeffs : int
+        Number of spline basis functions in x and y.
+
+    degree : int, optional
+        Spline polynomial degree. Default is 3 (cubic).
+        Automatically reduced if fewer than degree+1
+        basis functions are requested.
+
+    Returns
+    -------
+    basis : ndarray
+        Shape (len(x)*len(y), n_x_coeffs*n_y_coeffs).
+
+        Column ordering matches polybasis_gen:
+        y basis index outermost, x basis index innermost.
+    """
+
+    x = np.asarray(x, dtype=np.float64)
+    y = np.asarray(y, dtype=np.float64)
+
+    if x.ndim != 1 or y.ndim != 1:
+        raise ValueError("x and y must be 1D arrays.")
+
+    if x.size == 0 or y.size == 0:
+        raise ValueError("x and y must not be empty.")
+
+    if not np.all(np.isfinite(x)) or not np.all(np.isfinite(y)):
+        raise ValueError("x and y must contain finite values.")
+
+    if n_x_coeffs < 1 or n_y_coeffs < 1:
+        raise ValueError("Number of coefficients must be >= 1.")
+
+    if degree < 0:
+        raise ValueError("degree must be >= 0.")
+
+    # Reduce degree if insufficient basis functions
+    degree_x = min(degree, n_x_coeffs - 1)
+    degree_y = min(degree, n_y_coeffs - 1)
+
+    def construct_1d_basis(coords, n_coeffs, degree):
+
+        xmin = np.min(coords)
+        xmax = np.max(coords)
+
+        if xmin == xmax:
+            if n_coeffs != 1:
+                raise ValueError(
+                    "Coordinates must span a non-zero range "
+                    "when using multiple basis functions."
+                )
+            return np.ones((len(coords), 1), dtype=np.float64)
+
+        # Number of interior knots
+        n_interior = n_coeffs - degree - 1
+
+        # Uniformly distributed interior knots
+        interior = np.linspace(
+            xmin, xmax, n_interior + 2
+        )[1:-1]
+
+        # Clamped knot vector
+        knots = np.concatenate((
+            np.repeat(xmin, degree + 1),
+            interior,
+            np.repeat(xmax, degree + 1)
+        ))
+
+        # Construct sparse 1D design matrix, then densify
+        return BSpline.design_matrix(
+            coords,
+            knots,
+            degree,
+            extrapolate=False
+        ).toarray()
+
+    # Construct independent 1D spline bases
+    Bx = construct_1d_basis(x, n_x_coeffs, degree_x)
+    By = construct_1d_basis(y, n_y_coeffs, degree_y)
+
+    # Tensor product.
+    # Ordering: (y coordinate, x coordinate, y mode, x mode)
+    basis = np.einsum(
+        'yj,xi->yxji',
+        By,
+        Bx,
+        optimize=True
+    ).reshape(
+        len(y) * len(x),
+        n_y_coeffs * n_x_coeffs
+    )
+
+    return np.asarray(basis, dtype=np.float64)
+
+
+
+
 BASIS_DICT = {'polynomial':polybasis_gen,
               'fourier':construct_fourier_basis,
               'legendre':construct_legendre_basis,
-              'chebyshev':construct_chebyshev_basis}
+              'chebyshev':construct_chebyshev_basis,
+              'spline':construct_spline_basis}
 
 class BasisConstructor:
     """

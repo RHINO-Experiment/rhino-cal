@@ -21,7 +21,8 @@ class Receiver:
                  t_0_scale = 300,
                  bandwidth = 20*un.MHz,
                  centre_freq = 70*un.MHz,
-                 n_freqs = 1024):
+                 n_freqs = 1024,
+                 plot_s11=False):
         
         if gamma_rec is None and gamma_rec_s2p_path is None:
             raise ValueError('gamma_rec must be specified explicietly or read in by s2p file.')
@@ -35,8 +36,16 @@ class Receiver:
 
         if gains_s2p_path is not None:
             _, _, self.gains,_, gain_freqs = read_s2p(gains_s2p_path)
+
+            
+
+            if plot_s11:
+                plt.plot(gain_freqs, self.gains)
+                plt.show()
             self.gains = np.abs(self.gains) ** 2
             
+            self.raw_freqs, self.raw_gains = self.freqs.copy(), self.gains.copy()
+
             self.gains = interp_vals_to_new_freq(self.freqs,
                                                  gain_freqs,
                                                  self.gains)
@@ -58,23 +67,28 @@ class Receiver:
         
     
     def change_freqs(self,
-                     new_freqs):
+                     new_freqs,
+                     plot=False, fitting_order=5):
         """ Function to change gamma_rec and freqs to new set.
         """
+        if plot:
+            fig, axes = plt.subplots(nrows=2)
         new_gamma_rec = interp_vals_to_new_freq(new_freqs,
                                                  self.freqs,
                                                  self.gamma_rec)
         new_gains = interp_vals_to_new_freq(new_freqs,
                                                  self.freqs,
                                                  self.gains)
-        _polyfit = np.polyfit(new_freqs.to(un.MHz).value, new_gains, deg=5)
+        
+        _polyfit = np.polyfit(new_freqs.to(un.MHz).value, new_gains, deg=fitting_order)
         _polyfunc = np.poly1d(_polyfit)
         new_gains = _polyfunc(new_freqs.to(un.MHz).value)
 
-        _polyfit = np.polyfit(new_freqs.to(un.MHz).value, new_gamma_rec, deg=5)
+        _polyfit = np.polyfit(new_freqs.to(un.MHz).value, new_gamma_rec, deg=fitting_order)
         _polyfunc = np.poly1d(_polyfit)
         new_gamma_rec = _polyfunc(new_freqs.to(un.MHz).value)
 
+        
         self.gamma_rec = new_gamma_rec
         self.gains = new_gains
 
