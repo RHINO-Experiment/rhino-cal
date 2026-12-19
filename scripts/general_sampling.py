@@ -88,7 +88,7 @@ def main():
 
     reflections = ReflectionReader(component_dict=reflection_dict,
                                 output_frequencies=observation.freqs,
-                                polynomial_interp=True,
+                                polynomial_interp=False, # do not enable unless using real data
                                 polynomial_fitting_order=10)
 
     from sampler.linear_basis import BasisConstructor
